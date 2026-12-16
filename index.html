@@ -11,7 +11,7 @@
 </head>
 <body>
 <div id="boot" class="fx"><pre id="bootlog"></pre><div class="bbar"><i id="bootbar"></i></div><small>Press any key or click to skip</small></div>
-<canvas id="bg" class="fx"></canvas><div class="scan fx"></div><div class="vig fx"></div><div class="hud fx"></div><div class="prog" id="prog"></div><div id="cur"></div>
+<canvas id="bg" class="fx"></canvas><canvas id="fx"></canvas><div class="scan fx"></div><div class="vig fx"></div><div class="hud fx"></div><div class="prog" id="prog"></div><div id="cur"></div>
 
 <header class="top">
 <span class="dot"></span><span class="brand">J.A.R.V.I.S. // ONLINE</span>
@@ -24,6 +24,7 @@
 <div class="reactor" aria-hidden="true"><svg viewBox="0 0 300 300">
 <g fill="none" stroke="currentColor">
 <circle class="r3" cx="150" cy="150" r="146" stroke-dasharray="2 8" opacity=".6"/>
+<circle class="r3" cx="150" cy="150" r="136" stroke-width="8" stroke-dasharray="1.2 7" opacity=".35"/>
 <circle class="r1" cx="150" cy="150" r="124" stroke-width="3" stroke-dasharray="60 20 10 20"/>
 <circle class="r2" cx="150" cy="150" r="98" stroke-width="2" stroke-dasharray="30 12"/>
 <circle cx="150" cy="150" r="74" opacity=".5"/></g>
@@ -32,6 +33,7 @@
 <h1 data-t="MOHAMED RAGAB">MOHAMED RAGAB</h1>
 <p class="sub"><span id="typed"></span><i class="caret"></i></p>
 <p class="hint">Use the arrow keys to navigate &nbsp;|&nbsp; press <b>/</b> for the terminal</p>
+<p class="tele" id="tele"></p>
 </section>
 
 <section id="about" class="rv"><h2>About</h2>
@@ -59,10 +61,10 @@
 <div class="panel contact"><p class="mail">mohamedragab200121@gmail.com</p>
 <a class="btn" href="mailto:mohamedragab200121@gmail.com">Send an email</a><a class="btn alt" href="https://wa.me/201551748197">WhatsApp</a></div></section>
 </main>
-<footer>J.A.R.V.I.S. INTERFACE v2.1</footer>
+<footer>J.A.R.V.I.S. INTERFACE v2.2</footer>
 
 <div id="term" class="fx" hidden><div class="tbox"><div id="tout"></div>
-<div class="cmds"><button type="button" data-c="help">help</button><button type="button" data-c="about">about</button><button type="button" data-c="skills">skills</button><button type="button" data-c="exp">exp</button><button type="button" data-c="contact">contact</button><button type="button" data-c="theme">theme</button><button type="button" data-c="exit">close</button></div>
+<div class="cmds"><button type="button" data-c="help">help</button><button type="button" data-c="about">about</button><button type="button" data-c="skills">skills</button><button type="button" data-c="exp">exp</button><button type="button" data-c="contact">contact</button><button type="button" data-c="theme">theme</button><button type="button" data-c="whoami">whoami</button><button type="button" data-c="speak">speak</button><button type="button" data-c="matrix">matrix</button><button type="button" data-c="exit">close</button></div>
 <div class="tin"><span>&gt;</span><input id="tin" autocomplete="off" spellcheck="false" placeholder="type a command, e.g. help"></div></div></div>
 <script src="script.js"></script>
 </body>

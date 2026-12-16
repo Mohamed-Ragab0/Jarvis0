@@ -31,7 +31,7 @@ addEventListener('scroll',function(){$('#prog').style.width=(scrollY/((html.scro
 
 /* reveal + counters */
 function count(root){$$('[data-n]',root).forEach(function(c){var n=+c.getAttribute('data-n'),v=0,s=Math.max(1,n/40|0);var t=setInterval(function(){v=Math.min(n,v+s);c.textContent=v;if(v>=n)clearInterval(t)},30)})}
-if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;e.target.classList.add('in');io.unobserve(e.target);count(e.target)})},{threshold:.15});$$('.rv').forEach(function(e){io.observe(e)})}
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;e.target.classList.add('in');io.unobserve(e.target);count(e.target);var hh=$('h2',e.target);if(hh)scramble(hh)})},{threshold:.15});$$('.rv').forEach(function(e){io.observe(e)})}
 else{$$('.rv').forEach(function(e){e.classList.add('in')});count(document)}
 
 /* cursor, parallax, tilt (pointer devices only) */
@@ -74,7 +74,7 @@ contact:function(){say('mohamedragab200121@gmail.com');go('contact')},
 theme:function(a){var n=themes.indexOf(html.getAttribute('data-th')||'');var t=a==='cyan'?'':(themes.indexOf(a)>0?a:themes[(n+1)%themes.length]);setTh(t);say('theme: '+(t||'cyan'))},
 clear:function(){out.textContent=''},exit:closeT};
 function run(c,a){say('> '+c+(a?' '+a:''),'u');(CMD[c]||function(){say('unknown command: '+c)})(a)}
-inp.addEventListener('keydown',function(e){if(e.key!=='Enter')return;var p=inp.value.trim().toLowerCase().split(/\s+/);inp.value='';if(p[0])run(p[0],p[1])});
+inp.addEventListener('keydown',function(e){if(e.key!=='Enter')return;if(inp.value.trim()){hist.push(inp.value.trim());hi=hist.length}var p=inp.value.trim().toLowerCase().split(/\s+/);inp.value='';if(p[0])run(p[0],p[1])});
 $$('.cmds button').forEach(function(b){b.addEventListener('click',function(){run(b.getAttribute('data-c'))})});
 $('#cmdBtn').addEventListener('click',openT);
 term.addEventListener('click',function(e){if(e.target===term)closeT()});
@@ -93,4 +93,41 @@ if(typing)return;
 if(k==='ArrowLeft'){e.preventDefault();move(-1)}else if(k==='ArrowRight'){e.preventDefault();move(1)}
 else if(term.hidden&&k==='ArrowDown'){e.preventDefault();step(1)}else if(term.hidden&&k==='ArrowUp'){e.preventDefault();step(-1)}
 else if(!term.hidden&&(k==='ArrowDown'||k==='ArrowUp')){e.preventDefault();move(k==='ArrowDown'?1:-1)}});
+
+/* v2.2 extras */
+var CH='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#$%&@';
+function scramble(el){if(rm||el._s)return;el._s=1;var t=el.getAttribute('data-orig')||el.textContent;el.setAttribute('data-orig',t);var f=0,n=18;
+var h=setInterval(function(){f++;var o='';for(var i=0;i<t.length;i++)o+=(t[i]===' '||i<t.length*f/n)?t[i]:CH[Math.random()*CH.length|0];el.textContent=o;if(f>=n){clearInterval(h);el.textContent=t;el._s=0}},35)}
+
+var tele=$('#tele'),bt=null;
+function teleUpd(){var p=['VIEW '+innerWidth+'x'+innerHeight];
+try{p.push('TZ '+Intl.DateTimeFormat().resolvedOptions().timeZone)}catch(e){}
+var c=navigator.connection;if(c&&c.effectiveType)p.push('NET '+c.effectiveType);
+if(bt)p.push('BAT '+Math.round(bt.level*100)+'%'+(bt.charging?' CHG':''));
+tele.innerHTML=p.map(function(s){var i=s.indexOf(' ');return s.slice(0,i)+' <b>'+s.slice(i+1)+'</b>'}).join(' &nbsp;|&nbsp; ')}
+teleUpd();addEventListener('resize',teleUpd);
+if(navigator.getBattery)navigator.getBattery().then(function(b){bt=b;teleUpd();b.addEventListener('levelchange',teleUpd);b.addEventListener('chargingchange',teleUpd)}).catch(function(){});
+
+var fx=$('#fx'),f=fx.getContext('2d'),R=[],mat=0,cols=[];
+function fr(){fx.width=innerWidth;fx.height=innerHeight;cols=[];for(var i=0;i<innerWidth/16;i++)cols.push(Math.random()*innerHeight)}
+addEventListener('resize',fr);fr();
+addEventListener('pointerdown',function(e){if(!rm)R.push({x:e.clientX,y:e.clientY,r:0})});
+(function loop(){var on=mat>Date.now();
+if(on){f.globalAlpha=1;f.fillStyle='rgba(3,11,18,.12)';f.fillRect(0,0,fx.width,fx.height)}else f.clearRect(0,0,fx.width,fx.height);
+for(var i=R.length-1;i>=0;i--){var o=R[i];o.r+=6;f.globalAlpha=Math.max(0,1-o.r/180);f.strokeStyle=col;f.lineWidth=2;f.beginPath();f.arc(o.x,o.y,o.r,0,6.3);f.stroke();if(o.r>180)R.splice(i,1)}
+if(on){f.globalAlpha=.9;f.fillStyle=col;f.font='14px monospace';cols.forEach(function(y,i){f.fillText(String.fromCharCode(0x30A0+(Math.random()*60|0)),i*16,y);cols[i]=(y>fx.height&&Math.random()>.97)?0:y+16})}
+requestAnimationFrame(loop)})();
+
+var links=$$('.top nav a'),ids=['about','skills','exp','contact'];
+function spy(){var cur='';ids.forEach(function(id){var e=document.getElementById(id);if(e&&e.getBoundingClientRect().top<innerHeight*.45)cur=id});links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+cur)})}
+addEventListener('scroll',spy,{passive:true});spy();
+
+CMD.help=function(){say('about | skills | exp | contact | whoami | status | speak | matrix | theme | clear | exit')};
+CMD.whoami=function(){say('MOHAMED RAGAB | Management Information Systems graduate | Beheira, Egypt')};
+CMD.status=function(){say(tele.textContent.replace(/\s+/g,' '))};
+CMD.speak=function(){if(!('speechSynthesis' in window)){say('speech is not supported on this device');return}
+var u=new SpeechSynthesisUtterance('Hello. I am Jarvis, the virtual assistant of Mohamed Ragab. He is a Management Information Systems graduate with experience in document control and archiving.');u.lang='en-US';speechSynthesis.cancel();speechSynthesis.speak(u);say('speaking ...')};
+CMD.matrix=function(){mat=Date.now()+6000;say('entering the matrix ...');closeT()};
+var hist=[],hi=0;
+inp.addEventListener('keydown',function(e){if(e.key==='ArrowUp'&&hi>0){e.preventDefault();inp.value=hist[--hi]}else if(e.key==='ArrowDown'&&hi<hist.length){e.preventDefault();inp.value=hist[++hi]||''}});
 })();
