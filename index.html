@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#030b12">
+<meta name="description" content="Mohamed Ragab - Management Information Systems graduate. Document control, archiving and quality review.">
+<title>Mohamed Ragab | J.A.R.V.I.S.</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;600&family=Orbitron:wght@500;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="boot" class="fx"><pre id="bootlog"></pre><div class="bbar"><i id="bootbar"></i></div><small>Press any key or click to skip</small></div>
+<canvas id="bg" class="fx"></canvas><div class="scan fx"></div><div class="vig fx"></div><div class="hud fx"></div><div class="prog" id="prog"></div><div id="cur"></div>
+
+<header class="top">
+<span class="dot"></span><span class="brand">J.A.R.V.I.S. // ONLINE</span>
+<nav><a href="#about">About</a><a href="#skills">Skills</a><a href="#exp">Experience</a><a href="#contact">Contact</a></nav>
+<span id="clock">--:--:--</span><button id="cmdBtn" type="button">Terminal [ / ]</button>
+</header>
+
+<main>
+<section class="hero">
+<div class="reactor" aria-hidden="true"><svg viewBox="0 0 300 300">
+<g fill="none" stroke="currentColor">
+<circle class="r3" cx="150" cy="150" r="146" stroke-dasharray="2 8" opacity=".6"/>
+<circle class="r1" cx="150" cy="150" r="124" stroke-width="3" stroke-dasharray="60 20 10 20"/>
+<circle class="r2" cx="150" cy="150" r="98" stroke-width="2" stroke-dasharray="30 12"/>
+<circle cx="150" cy="150" r="74" opacity=".5"/></g>
+<g class="core" fill="currentColor"><circle cx="150" cy="150" r="52" opacity=".15"/>
+<polygon points="150,112 183,131 183,169 150,188 117,169 117,131" opacity=".25" stroke="currentColor" stroke-width="2"/><circle cx="150" cy="150" r="14" fill="#e8fbff"/></g></svg></div>
+<h1 data-t="MOHAMED RAGAB">MOHAMED RAGAB</h1>
+<p class="sub"><span id="typed"></span><i class="caret"></i></p>
+<p class="hint">Use the arrow keys to navigate &nbsp;|&nbsp; press <b>/</b> for the terminal</p>
+</section>
+
+<section id="about" class="rv"><h2>About</h2>
+<div class="panel"><p>Management Information Systems graduate (grade: Excellent) from the Higher Institute for Advanced Administrative Sciences and Computers in Beheira, Egypt. I have worked in document control, archiving and quality review, and I enjoy learning new tools and applying them to real work.</p></div>
+<div class="grid">
+<div class="panel stat"><b data-n="10">0</b><span>People led on my graduation project</span></div>
+<div class="panel stat"><b data-n="2024">0</b><span>Graduated with an Excellent grade</span></div>
+<div class="panel stat"><b data-n="1">0</b><span>Year in document control</span></div>
+</div></section>
+
+<section id="skills" class="rv"><h2>Skills</h2>
+<div class="grid">
+<div class="panel"><h3>Data &amp; Reporting</h3><div class="chips"><span>Microsoft Excel</span><span>Microsoft Word</span><span>Data entry</span></div></div>
+<div class="panel"><h3>Information Systems</h3><div class="chips"><span>Document management</span><span>Archiving</span><span>Quality review</span><span>Workflow organization</span></div></div>
+<div class="panel"><h3>Professional</h3><div class="chips"><span>Teamwork &amp; leadership</span><span>Problem solving</span><span>Customer service</span><span>Windows</span></div></div>
+</div></section>
+
+<section id="exp" class="rv"><h2>Experience</h2>
+<div class="grid two">
+<article class="panel"><h3>Document Controller <small>2025</small></h3><p>Organized and retrieved project documents, maintained the archive and file server of approved documents and drawings, and reviewed them for quality and adherence to standards.</p></article>
+<article class="panel"><h3>Graduation Project <small>2024</small></h3><p>Money Laundering and its Impact on the National Economy. Led a team of 10, analyzed laundering mechanisms and detection methods, and proposed the design of control systems.</p></article>
+</div></section>
+
+<section id="contact" class="rv"><h2>Contact</h2>
+<div class="panel contact"><p class="mail">mohamedragab200121@gmail.com</p>
+<a class="btn" href="mailto:mohamedragab200121@gmail.com">Send an email</a><a class="btn alt" href="https://wa.me/201551748197">WhatsApp</a></div></section>
+</main>
+<footer>J.A.R.V.I.S. INTERFACE v2.1</footer>
+
+<div id="term" class="fx" hidden><div class="tbox"><div id="tout"></div>
+<div class="cmds"><button type="button" data-c="help">help</button><button type="button" data-c="about">about</button><button type="button" data-c="skills">skills</button><button type="button" data-c="exp">exp</button><button type="button" data-c="contact">contact</button><button type="button" data-c="theme">theme</button><button type="button" data-c="exit">close</button></div>
+<div class="tin"><span>&gt;</span><input id="tin" autocomplete="off" spellcheck="false" placeholder="type a command, e.g. help"></div></div></div>
+<script src="script.js"></script>
+</body>
+</html>
