@@ -122,12 +122,48 @@ var links=$$('.top nav a'),ids=['about','skills','exp','contact'];
 function spy(){var cur='';ids.forEach(function(id){var e=document.getElementById(id);if(e&&e.getBoundingClientRect().top<innerHeight*.45)cur=id});links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+cur)})}
 addEventListener('scroll',spy,{passive:true});spy();
 
-CMD.help=function(){say('about | skills | exp | contact | whoami | status | speak | matrix | theme | clear | exit')};
+CMD.help=function(){say('about | skills | exp | contact | whoami | status | speak | voice | matrix | theme | clear | exit')};
 CMD.whoami=function(){say('MOHAMED RAGAB | Management Information Systems graduate | Beheira, Egypt')};
 CMD.status=function(){say(tele.textContent.replace(/\s+/g,' '))};
-CMD.speak=function(){if(!('speechSynthesis' in window)){say('speech is not supported on this device');return}
-var u=new SpeechSynthesisUtterance('Hello. I am Jarvis, the virtual assistant of Mohamed Ragab. He is a Management Information Systems graduate with experience in document control and archiving.');u.lang='en-US';speechSynthesis.cancel();speechSynthesis.speak(u);say('speaking ...')};
+
 CMD.matrix=function(){mat=Date.now()+6000;say('entering the matrix ...');closeT()};
 var hist=[],hi=0;
 inp.addEventListener('keydown',function(e){if(e.key==='ArrowUp'&&hi>0){e.preventDefault();inp.value=hist[--hi]}else if(e.key==='ArrowDown'&&hi<hist.length){e.preventDefault();inp.value=hist[++hi]||''}});
+
+/* v2.3 voice */
+var voices=[],vi=0,speaking=false,au=null,hearBtn=$('#hear'),hasTTS='speechSynthesis' in window;
+var PREF=[/(Ryan|Guy|Brian|Christopher|Eric|George).*Natural|Natural.*(Ryan|Guy|Brian|Christopher|Eric|George)/i,/Google UK English Male/i,/Daniel/i,/Arthur/i,/Aaron/i,/Alex/i,/Google US English/i,/Samantha/i];
+function loadVoices(){if(!hasTTS)return;voices=speechSynthesis.getVoices().filter(function(v){return /^en/i.test(v.lang)});if(!voices.length)return;
+var sv=ls.g('voice'),k=-1;voices.forEach(function(v,i){if(sv&&v.name===sv)k=i});
+for(var p=0;p<PREF.length&&k<0;p++)voices.forEach(function(v,i){if(k<0&&PREF[p].test(v.name))k=i});vi=k<0?0:k}
+if(hasTTS){loadVoices();speechSynthesis.onvoiceschanged=loadVoices}
+function setTalk(on){speaking=on;html.classList.toggle('talk',on);if(hearBtn)hearBtn.textContent=on?'\u25A0 Stop':'\u25B6 Hear intro'}
+function stopSpeech(){if(au){au.pause();au=null}if(hasTTS)speechSynthesis.cancel();setTalk(false)}
+function speak(text){if(!hasTTS){say('speech is not supported on this device');return}
+stopSpeech();var parts=text.match(/[^.!?]+[.!?]*/g)||[text];
+setTimeout(function(){parts.forEach(function(p,i){var u=new SpeechSynthesisUtterance(p.trim()),v=voices[vi];
+if(v){u.voice=v;u.lang=v.lang}else u.lang='en-GB';u.rate=.94;u.pitch=.88;u.volume=1;
+if(i===0)u.onstart=function(){setTalk(true)};
+if(i===parts.length-1){u.onend=function(){setTalk(false)};u.onerror=function(){setTalk(false)}}
+speechSynthesis.speak(u)})},80)}
+function intro(){var h=new Date().getHours(),g=h<12?'Good morning':h<18?'Good afternoon':'Good evening';
+return g+'. I am Jarvis, the virtual assistant of Mohamed Ragab. Mohamed is a Management Information Systems graduate, with an excellent grade. He has hands-on experience in document control, archiving, and quality review, and he is now building his skills in data analysis. You can explore his experience below, or contact him directly by email. Thank you for visiting.'}
+function playIntro(){/* uses intro.mp3 (a recorded neural voice) if you add it next to index.html, else the browser voice */
+if(!('Audio' in window)){speak(intro());return}
+var fb=false,a=new Audio('intro.mp3');au=a;
+function fall(){if(fb)return;fb=true;au=null;speak(intro())}
+a.addEventListener('error',fall);a.addEventListener('ended',function(){setTalk(false)});
+var pr=a.play();setTalk(true);if(pr&&pr.catch)pr.catch(fall)}
+if(hearBtn)hearBtn.addEventListener('click',function(){if(speaking)stopSpeech();else playIntro()});
+CMD.speak=function(){say('speaking ...');playIntro()};
+CMD.voice=function(){if(!voices.length){say('no English voices found on this device');return}
+vi=(vi+1)%voices.length;ls.s('voice',voices[vi].name);say('voice: '+voices[vi].name+' ('+voices[vi].lang+') ['+(vi+1)+'/'+voices.length+']');speak('Voice changed. How do I sound now?')};
+addEventListener('pagehide',stopSpeech);
+
+/* theme button + copy email */
+$('#thBtn').addEventListener('click',function(){CMD.theme()});
+var toast=$('#toast'),tt;
+function note(t){toast.textContent=t;toast.classList.add('show');clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove('show')},2200)}
+$('#copy').addEventListener('click',function(){var m='mohamedragab200121@gmail.com';
+if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(m).then(function(){note('Email copied')},function(){note(m)});else note(m)});
 })();

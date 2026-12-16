@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#030b12">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='%2338e8ff' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%2338e8ff'/%3E%3C/svg%3E">
+<meta property="og:type" content="website"><meta property="og:title" content="Mohamed Ragab | J.A.R.V.I.S."><meta property="og:description" content="Management Information Systems graduate. Document control, archiving and quality review.">
 <meta name="description" content="Mohamed Ragab - Management Information Systems graduate. Document control, archiving and quality review.">
 <title>Mohamed Ragab | J.A.R.V.I.S.</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;600&family=Orbitron:wght@500;800&display=swap">
@@ -16,7 +18,7 @@
 <header class="top">
 <span class="dot"></span><span class="brand">J.A.R.V.I.S. // ONLINE</span>
 <nav><a href="#about">About</a><a href="#skills">Skills</a><a href="#exp">Experience</a><a href="#contact">Contact</a></nav>
-<span id="clock">--:--:--</span><button id="cmdBtn" type="button">Terminal [ / ]</button>
+<span id="clock">--:--:--</span><button id="thBtn" type="button" aria-label="Change color theme">&#9680;</button><button id="cmdBtn" type="button">Terminal [ / ]</button>
 </header>
 
 <main>
@@ -32,6 +34,8 @@
 <polygon points="150,112 183,131 183,169 150,188 117,169 117,131" opacity=".25" stroke="currentColor" stroke-width="2"/><circle cx="150" cy="150" r="14" fill="#e8fbff"/></g></svg></div>
 <h1 data-t="MOHAMED RAGAB">MOHAMED RAGAB</h1>
 <p class="sub"><span id="typed"></span><i class="caret"></i></p>
+<div class="heroBtns"><button id="hear" class="btn" type="button">&#9654; Hear intro</button></div>
+<div class="wave" id="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <p class="hint">Use the arrow keys to navigate &nbsp;|&nbsp; press <b>/</b> for the terminal</p>
 <p class="tele" id="tele"></p>
 </section>
@@ -49,23 +53,26 @@
 <div class="panel"><h3>Data &amp; Reporting</h3><div class="chips"><span>Microsoft Excel</span><span>Microsoft Word</span><span>Data entry</span></div></div>
 <div class="panel"><h3>Information Systems</h3><div class="chips"><span>Document management</span><span>Archiving</span><span>Quality review</span><span>Workflow organization</span></div></div>
 <div class="panel"><h3>Professional</h3><div class="chips"><span>Teamwork &amp; leadership</span><span>Problem solving</span><span>Customer service</span><span>Windows</span></div></div>
+<div class="panel"><h3>Languages &amp; Courses</h3><div class="chips"><span>Arabic (Native)</span><span>English (Intermediate)</span><span>Google Technical Support Fundamentals</span></div></div>
 </div></section>
 
-<section id="exp" class="rv"><h2>Experience</h2>
+<section id="exp" class="rv"><h2>Experience &amp; Education</h2>
 <div class="grid two">
 <article class="panel"><h3>Document Controller <small>2025</small></h3><p>Organized and retrieved project documents, maintained the archive and file server of approved documents and drawings, and reviewed them for quality and adherence to standards.</p></article>
+<article class="panel"><h3>B.Sc. Management Information Systems <small>2024</small></h3><p>Higher Institute for Advanced Administrative Sciences and Computers, Beheira, Egypt. Graduated with an Excellent grade.</p></article>
 <article class="panel"><h3>Graduation Project <small>2024</small></h3><p>Money Laundering and its Impact on the National Economy. Led a team of 10, analyzed laundering mechanisms and detection methods, and proposed the design of control systems.</p></article>
 </div></section>
 
 <section id="contact" class="rv"><h2>Contact</h2>
 <div class="panel contact"><p class="mail">mohamedragab200121@gmail.com</p>
-<a class="btn" href="mailto:mohamedragab200121@gmail.com">Send an email</a><a class="btn alt" href="https://wa.me/201551748197">WhatsApp</a></div></section>
+<a class="btn" href="mailto:mohamedragab200121@gmail.com">Send an email</a><a class="btn alt" href="https://wa.me/201551748197">WhatsApp</a><button class="btn alt" id="copy" type="button">Copy email</button></div></section>
 </main>
 <footer>J.A.R.V.I.S. INTERFACE v2.2</footer>
 
 <div id="term" class="fx" hidden><div class="tbox"><div id="tout"></div>
-<div class="cmds"><button type="button" data-c="help">help</button><button type="button" data-c="about">about</button><button type="button" data-c="skills">skills</button><button type="button" data-c="exp">exp</button><button type="button" data-c="contact">contact</button><button type="button" data-c="theme">theme</button><button type="button" data-c="whoami">whoami</button><button type="button" data-c="speak">speak</button><button type="button" data-c="matrix">matrix</button><button type="button" data-c="exit">close</button></div>
+<div class="cmds"><button type="button" data-c="help">help</button><button type="button" data-c="about">about</button><button type="button" data-c="skills">skills</button><button type="button" data-c="exp">exp</button><button type="button" data-c="contact">contact</button><button type="button" data-c="theme">theme</button><button type="button" data-c="whoami">whoami</button><button type="button" data-c="speak">speak</button><button type="button" data-c="voice">voice</button><button type="button" data-c="matrix">matrix</button><button type="button" data-c="exit">close</button></div>
 <div class="tin"><span>&gt;</span><input id="tin" autocomplete="off" spellcheck="false" placeholder="type a command, e.g. help"></div></div></div>
+<div id="toast" role="status"></div>
 <script src="script.js"></script>
 </body>
 </html>

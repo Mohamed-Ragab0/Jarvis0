@@ -90,7 +90,7 @@ a,button{-webkit-tap-highlight-color:rgba(0,0,0,0)}
 .top{padding:calc(.5rem + env(safe-area-inset-top,0px)) 5vw .5rem;font-size:.65rem}
 .top>*{margin-right:.7rem}
 .top .brand{display:none}
-#cmdBtn{margin:0 0 0 auto;min-height:44px;padding:.3rem .9rem}
+#thBtn{margin-left:auto}#cmdBtn{margin:0;min-height:44px;padding:.3rem .9rem}
 .top nav{position:fixed;left:0;right:0;bottom:0;z-index:70;display:flex;margin:0;padding:.2rem 0 calc(.2rem + env(safe-area-inset-bottom,0px));background:rgba(3,11,18,.97);border-top:1px solid var(--line)}
 .top nav a{flex:1;margin:0;padding:.85rem 0;min-height:44px;text-align:center;font-size:.62rem;letter-spacing:.06em}
 body{padding-bottom:4.5rem}
@@ -121,3 +121,18 @@ h1{font-size:6.8vw;letter-spacing:.06em}
 .tele{margin:.7rem 0 0;padding:0 1rem;font:500 .68rem/1.7 Orbitron,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
 .tele b{color:var(--c);font-weight:500}
 .top nav a.on{color:var(--c);box-shadow:inset 0 -2px 0 var(--c)}
+
+#thBtn{margin-right:.6rem;min-height:2rem;padding:.2rem .7rem;background:none;border:1px solid var(--line);color:var(--c);font:inherit;font-size:1rem}
+#thBtn:hover{background:rgba(var(--rgb),.15)}
+button.btn{border:0;font-family:inherit;font-size:1rem;cursor:pointer}
+.heroBtns{margin-top:1.4rem}
+.wave{display:none;height:2rem;margin-top:.9rem;align-items:center;justify-content:center}
+.talk .wave{display:flex}
+.wave i{display:block;width:4px;height:100%;margin:0 2px;background:var(--c);box-shadow:0 0 8px var(--g);animation:wv .6s ease-in-out infinite}
+.wave i:nth-child(2n){animation-duration:.45s}.wave i:nth-child(3n){animation-duration:.8s;animation-delay:.1s}.wave i:nth-child(5n){animation-delay:.2s}
+@keyframes wv{0%,100%{transform:scaleY(.15)}50%{transform:scaleY(1)}}
+.talk .reactor{animation:tk .7s ease-in-out infinite}
+@keyframes tk{50%{filter:drop-shadow(0 0 36px var(--g))}}
+#toast{position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);z-index:600;padding:.6rem 1.3rem;background:#04141d;border:1px solid var(--c);color:var(--c);font:500 .8rem Orbitron,sans-serif;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:700px){#toast{bottom:5.5rem}.heroBtns .btn{width:auto;display:inline-block;margin:0}}
